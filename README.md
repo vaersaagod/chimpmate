@@ -25,7 +25,7 @@ It's made for Værsågod and friends, and no support is given. Submitted issues 
 
 ## Installation
 
-1. Install with composer via `composer require vaersaagod/chimpmate:^3.0` from your project directory.
+1. Install with composer via `composer require vaersaagod/chimpmate:^2.0` from your project directory.
 2. Install the plugin in the Craft Control Panel under Settings → Plugins, or from the command line via `./craft plugin/install chimpmate`.
 3. Add `config/chimpmate.php` (see below), and set the environment variables it reads.
 
@@ -49,7 +49,7 @@ return [
 | `audienceId` | `null` | The audience to use when none is given |
 | `doubleOptIn` | `true` | Whether subscribers have to confirm by email |
 
-All three can be environment variable references, like `'$MAILCHIMP_API_KEY'`.
+All three can be environment variable references, like `'$MAILCHIMP_API_KEY'`. A `doubleOptIn` variable that's set but empty means no.
 
 ## A newsletter form
 
@@ -130,7 +130,7 @@ An empty audience ID means the default audience. None of these throw when Mailch
 In development:
 
 1. Uninstall Mailchimp Subscribe (`php craft plugin/uninstall mailchimp-subscribe`), then remove it: `composer remove aelvan/mailchimp-subscribe`.
-2. `composer require vaersaagod/chimpmate:^3.0`, then `php craft plugin/install chimpmate`.
+2. `composer require vaersaagod/chimpmate:^2.0`, then `php craft plugin/install chimpmate`.
 3. Rename `config/mailchimp-subscribe.php` to `config/chimpmate.php`. The settings have the same names. The old `listId` setting is gone, use `audienceId`.
 4. Replace these in templates, modules and JavaScript:
 
