@@ -29,17 +29,17 @@ class ChimpMate extends Plugin
     /**
      * @inheritdoc
      */
-    public string $schemaVersion = '1.0.0';
+    public $schemaVersion = '1.0.0';
 
     /**
      * @inheritdoc
      */
-    public bool $hasCpSection = false;
+    public $hasCpSection = false;
 
     /**
      * @inheritdoc
      */
-    public bool $hasCpSettings = false;
+    public $hasCpSettings = false;
 
     // Public Methods
     // =========================================================================
@@ -47,21 +47,13 @@ class ChimpMate extends Plugin
     /**
      * @inheritdoc
      */
-    public static function config(): array
-    {
-        return [
-            'components' => [
-                'audience' => Audience::class,
-            ],
-        ];
-    }
-
-    /**
-     * @inheritdoc
-     */
     public function init(): void
     {
         parent::init();
+
+        $this->setComponents([
+            'audience' => Audience::class,
+        ]);
 
         Event::on(
             CraftVariable::class,

@@ -25,7 +25,7 @@ class AudienceController extends Controller
     /**
      * @inheritdoc
      */
-    protected array|bool|int $allowAnonymous = ['subscribe'];
+    protected $allowAnonymous = ['subscribe'];
 
     // Public Methods
     // =========================================================================
